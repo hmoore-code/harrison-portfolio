@@ -1,17 +1,171 @@
 ---
-// The CV pop-up. For now it shows only the "Message" from the CV section of copy.md.
-import { cv } from '../lib/content';
+// The CV pop-up (#my-cv): the title, Download and Share, then each page of the CV as a picture.
+// The pictures, each page's text and its link positions come from the PDF via tools/cv-pages.py.
+// Screen readers hear each page's text instead of the picture; the PDF's links stay clickable on top
+// of the pictures, and links back to this site open the project's pop-up.
+// Words come from "## CV" in copy.md.
+import { cv, projectsIntro, topBar } from '../lib/content';
+import { findPdf } from '../lib/assets';
+import cvPages from '../../assets/cv/cv-pages.json';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
 import Sheet from './Sheet.astro';
+
+const pdfUrl = findPdf(cv.file);
+if (!pdfUrl) throw new Error(`copy.md: the CV's "File: ${cv.file.file}" isn't in assets/pdfs. Run tools/cv-pages.py.`);
+
+const total = cvPages.pages.length;
+const siteHost = Astro.site?.host;
+// A link to this site's own pop-up (".../#the-steel-core") opens it in place; any other opens in a new tab.
+function linkFor(href: string) {
+  const url = new URL(href);
+  const ownPopup = url.host === siteHost && url.hash.length > 1 ? url.hash.slice(1) : undefined;
+  return ownPopup ? { href: `#${ownPopup}`, popup: ownPopup } : { href, popup: undefined };
+}
 ---
 
-<Sheet id="my-cv" labelledby="cv-message" compact>
-  <p id="cv-message" class="cv__message">{cv.message}</p>
+<Sheet id="my-cv" labelledby="cv-title">
+  <header class="cv__intro">
+    <h2 id="cv-title" class="sheet__title">{cv.title}</h2>
+    <div class="cv__actions">
+      <a class="pill pill--outline" href={pdfUrl} download={cv.downloadName}>
+        <Icon name="download" />
+        {cv.downloadButton}
+      </a>
+      <button
+        class="pill pill--cta"
+        type="button"
+        data-share
+        data-share-hash="#my-cv"
+        data-share-title={cv.shareTitle}
+        data-share-confirmation={topBar.shareConfirmation}
+      >
+        <Icon name="share" />
+        {cv.shareButton}
+      </button>
+    </div>
+    <p class="cv__hint">{cv.zoomHint}</p>
+  </header>
+
+  {
+    cvPages.pages.map((page, i) => (
+      <section class="cv__page" aria-labelledby={`cv-page-${i + 1}`}>
+        <h3 id={`cv-page-${i + 1}`} class="visually-hidden">
+          {cv.pageLabel.replace('{number}', String(i + 1)).replace('{total}', String(total))}
+        </h3>
+        <div class="cv__sheet">
+          <Photo
+            class="cv__image"
+            image={{ file: page.image }}
+            alt=""
+            widths={[800, 1200, 1788]}
+            sizes="(min-width: 760px) 640px, calc(100vw - 40px)"
+            eager={i === 0}
+          />
+          {page.links.map((link) => {
+            const { href, popup } = linkFor(link.href);
+            return (
+              <a
+                class="cv__link"
+                href={href}
+                data-open-dialog={popup}
+                target={popup ? undefined : '_blank'}
+                rel={popup ? undefined : 'noopener'}
+                style={`--left:${link.left}%;--top:${link.top}%;--width:${link.width}%;--height:${link.height}%`}
+              >
+                <span class="visually-hidden">
+                  {link.text}
+                  {!popup && ` (${projectsIntro.newTabHint})`}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+        <div class="visually-hidden">
+          {page.text.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+    ))
+  }
 </Sheet>
 
 <style>
-  .cv__message {
-    margin: 0;
-    font-size: var(--size-body);
-    line-height: 1.55;
+  .cv__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* Download and Share side by side, sharing the row. */
+  .cv__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .cv__actions .pill {
+    flex: 1 1 0;
+    gap: 6px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .cv__actions .pill :global(svg) {
+    flex: none;
+  }
+
+  .cv__hint {
+    margin: -8px 0 0;
+    color: var(--grey);
+    font-size: var(--size-label);
+    line-height: 1.45;
+  }
+
+  /* On wide screens the pages are big enough to read without zooming. */
+  @media (min-width: 760px) {
+    .cv__hint {
+      display: none;
+    }
+  }
+
+  /* A page of the CV: a white sheet with the usual 2px ink border. */
+  .cv__sheet {
+    position: relative;
+    overflow: hidden;
+    border: var(--line);
+    border-radius: var(--radius-inner);
+    background: var(--white);
+  }
+
+  .cv__sheet :global(.cv__image) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* A clickable area over a link in the picture, placed from the PDF (percentages of the page). */
+  .cv__link {
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    width: var(--width);
+    height: var(--height);
+    border-radius: 4px;
+  }
+
+  /* The tappable area reaches at least 24px tall, centred on the link, so it's easy to hit on a phone. */
+  .cv__link::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(100%, 24px);
+    transform: translateY(-50%);
+  }
+
+  .cv__link:hover {
+    background: rgb(31 31 179 / 8%);
   }
 </style>

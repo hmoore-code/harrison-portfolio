@@ -462,9 +462,19 @@ export const contact = {
 };
 
 const cvNode = section(live, 'CV');
-// For now the CV pop-up shows just this message while the CV is being revamped.
+// The CV pop-up: the PDF's pages as pictures (made by tools/cv-pages.py), with Download and Share.
+const cvFile = filesIn(required(cvNode, 'File'))[0];
+if (!cvFile) errors.push('"CV" has no PDF named in "File: ..."');
 export const cv = {
-  message: required(cvNode, 'Message'),
+  title: required(cvNode, 'Title'),
+  file: { file: cvFile ?? '' } as FileRef,
+  downloadButton: required(cvNode, 'Download button'),
+  downloadName: required(cvNode, 'Download file name'),
+  shareButton: required(cvNode, 'Share button'),
+  shareTitle: required(cvNode, 'Share title'),
+  zoomHint: required(cvNode, 'Zoom hint'),
+  // "Page {number} of {total}": a heading screen readers hear before each page's text.
+  pageLabel: required(cvNode, 'Page label'),
 };
 
 // The words shown while job-hunt mode is off (JOB_HUNT_MODE in src/config/site.ts). Components pick

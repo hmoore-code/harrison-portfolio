@@ -319,4 +319,4 @@ The page title (`<title>`), the share image and its alt text are the same in bot
 
 ## Not changed in either mode
 
-The CV link and its "Come back shortly" pop-up, all testimonials, all case study content above the skills box, every Share and Contact button, the page title, and the share card image (a photo with no words on it).
+The CV link and the CV pop-up (which now shows the CV itself, added on 3 December 2026 and not part of job-hunt mode), all testimonials, all case study content above the skills box, every Share and Contact button, the page title, and the share card image (a photo with no words on it).

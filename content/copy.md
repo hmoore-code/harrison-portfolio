@@ -945,7 +945,14 @@ I first met Harrison at the BGV accelerator programme and was struck by his visi
 
 ## CV
 
-- Message: Come back shortly, I'm just giving my CV a revamp!
+- Title: My CV
+- File: harrison-moore-cv.pdf (made from your CV by tools/cv-pages.py, with the page pictures)
+- Download button: Download
+- Download file name: Harrison Moore CV.pdf
+- Share button: Share
+- Share title: Harrison Moore's CV
+- Zoom hint: Pinch to zoom in, or download the PDF.
+- Page label: Page {number} of {total}
 
 ## When I'm not job hunting
 

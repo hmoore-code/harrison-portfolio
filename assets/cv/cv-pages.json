@@ -1,0 +1,124 @@
+{
+  "pages": [
+    {
+      "image": "cv-page-1.png",
+      "text": [
+        "Harrison Moore",
+        "CONTACT",
+        "Linkedin → harrison@thenewworkday.com",
+        "ABOUT ME",
+        "Product manager, writer and coach who takes ambitious projects from idea to delivery. I've run a VC-backed startup, mentored 500+ professionals and spent 1,000+ hours earning the trust of hard-to-reach users. I bring a design-led approach to product and scientifically-informed thinking from my training in positive psychology coaching.",
+        "SKILLS",
+        "Creative production User research Coaching Product management Event design and facilitation",
+        "EDUCATION",
+        "In progress ICF Certification in Applied Positive Psychology Coaching Supervised by Dr. Robert Biswas-Diener 2016 - 2018 MA Contemporary Art Practice Royal College of Art, London 2012 - 2016 BA Fine Art Central Saint Martins, UAL, London",
+        "EXPERIENCE",
+        "Nov 2026 - Present Product management & user research Institute for the Future of Work – Flourish",
+        "Product management – Lead discovery on Flourish's Experience area, deciding what to test with 18 to 24 year olds and how, and reporting findings to the director of innovation.",
+        "User research – Research the needs of young people stuck because jobs ask for experience they can't get, recruiting them online and through relationships I've built with organisations that support young people out of work and education.",
+        "Oct 2022 - Present Founder Creative Thought Partner – Writer, career coach and AI consultant",
+        "Career coaching – Supported 50+ clients through career and creative transitions, using applied positive psychology and strengths-based methods to build clarity and confidence.",
+        "Writing mentorship – Mentor writers through perfectionism, procrastination and creative blocks, using sharp questioning and a reusable Strategic Questions method clients continue using on their own.",
+        "AI consulting – Help clients use AI as a thinking partner for judgement and ideation, with a focus on responsible and imaginative application.",
+        "Sep 2025 - Feb 2026 Resident Coach Act Two Academy – Cohort-based online creative incubator",
+        "Cohort coaching – Supported a 75-person cohort through the blocks that derail learners: perfectionism, procrastination and overwhelm, keeping them engaged and moving toward completion.",
+        "Cohort health & data – Designed and ran a Student Support Tracker, logging each challenge by theme and urgency so the team had a live view of cohort health.",
+        "Research & proposals – Coded student feedback into themes and converted findings into recommendations on onboarding, live sessions, and learner experience.",
+        "1 of 2"
+      ],
+      "links": [
+        {
+          "href": "https://www.linkedin.com/in/mrharrisonmoore/",
+          "text": "Linkedin →",
+          "left": 7.721,
+          "top": 24.251,
+          "width": 8.158,
+          "height": 1.546
+        },
+        {
+          "href": "https://docs.google.com/presentation/d/1AJgMlE70oeQgFVlpF_nh2xj99z2aN3FFREQs8dfXLUU/edit?usp=sharing",
+          "text": "responsible and",
+          "left": 75.817,
+          "top": 58.382,
+          "width": 12.83,
+          "height": 1.546
+        },
+        {
+          "href": "https://docs.google.com/presentation/d/1AJgMlE70oeQgFVlpF_nh2xj99z2aN3FFREQs8dfXLUU/edit?usp=sharing",
+          "text": "imaginative application",
+          "left": 44.34,
+          "top": 59.928,
+          "width": 17.954,
+          "height": 1.546
+        }
+      ]
+    },
+    {
+      "image": "cv-page-2.png",
+      "text": [
+        "2005 - 2009 NVQ3 Advanced Apprenticeship in Electrotechnical Services Olive Grove Engineering College, Sheffield",
+        "INTERESTS",
+        "Lifelong learning and access to it Reclaiming attention and presence Connecting people with meaningful work",
+        "CAREER ACHIEVEMENTS",
+        "First art student ever to be given a place at the Royal College of Art’s business incubator (InnovationRCA) Raised £500,000 of funding from Europe’s leading tech-for-good VCs (Venrex, Bethnal Green Ventures, Resolution Foundation) Exhibited art in 20 international exhibitions including a presentation to the Queen of Norway",
+        "SELECTED PROJECTS",
+        "I've published a Substack for four years about creativity, psychology and the pursuit of meaningful work. I won the bid to design, make and deliver the awards trophies for Sheffield DocFest International Documentary Film Festival. I designed and ran a six-week live writing workshop for professionals on three continents. I build tools that apply AI to real human problems, like Tempr, a web app that rewrites angry messages into calm requests.",
+        "Apr 2024 - Mar 2025 Dedicated Mentor Write of Passage – Cohort-based online writing school",
+        "Cohort coaching – Mentored 500+ professionals across two cohorts in 1:1 and group settings, helping them move essays and projects through technical and psychological blocks.",
+        "Enrolment & revenue – Converted 43% of discovery calls into enrolments and contributed to $1,000,000 in revenue from the final cohort.",
+        "Facilitation – Ran live group sessions and office hours that kept writers engaged and accountable, creating an environment where people felt safe sharing unfinished work.",
+        "2017 - 2022 Founder & CEO Worker Feedback Club – SaaS worker welfare app",
+        "Design-led product – Turned 1,000+ hours of on-site interviews and product tests with construction workers into a SaaS and mobile app that improved conditions for thousands of workers.",
+        "Building trust – Earned the trust of wary tradespeople and billion-pound tier-1 contractors, and won those contractors as clients by showing them concrete value.",
+        "Team & funding – Hired and managed a team of four, and raised £500,000 from Venrex, Bethnal Green Ventures and the Resolution Foundation.",
+        "Completed three business incubator programmes:",
+        "Royal Society of the Arts Economic Security Impact Accelerator (2019)",
+        "Bethnal Green Ventures Worker Tech for Good Accelerator (2019)",
+        "Innovation RCA Our Place in the World: The Future of Work Accelerator (2017)",
+        "2 of 2"
+      ],
+      "links": [
+        {
+          "href": "https://www.thenewworkday.com/",
+          "text": "Substack",
+          "left": 20.073,
+          "top": 62.986,
+          "width": 7.163,
+          "height": 1.546
+        },
+        {
+          "href": "https://harrison-portfolio-seven.vercel.app/#the-steel-core",
+          "text": "awards trophies",
+          "left": 16.383,
+          "top": 70.718,
+          "width": 12.438,
+          "height": 1.546
+        },
+        {
+          "href": "https://harrison-portfolio-seven.vercel.app/#full-cycle-writing-workshop",
+          "text": "writing workshop",
+          "left": 7.721,
+          "top": 78.45,
+          "width": 13.218,
+          "height": 1.546
+        },
+        {
+          "href": "https://tempr-taupe.vercel.app/",
+          "text": "Tempr",
+          "left": 24.519,
+          "top": 84.635,
+          "width": 4.907,
+          "height": 1.546
+        },
+        {
+          "href": "https://harrison-portfolio-seven.vercel.app/#worker-feedback-club",
+          "text": "SaaS worker welfare app",
+          "left": 61.53,
+          "top": 35.159,
+          "width": 18.907,
+          "height": 1.546
+        }
+      ]
+    }
+  ]
+}
