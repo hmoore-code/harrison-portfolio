@@ -9,10 +9,11 @@ import Footer from '../components/Footer.astro';
 import ProjectDialog from '../components/ProjectDialog.astro';
 import TryDialog from '../components/TryDialog.astro';
 import CvDialog from '../components/CvDialog.astro';
-import { meta, projects } from '../lib/content';
+import { JOB_HUNT_MODE } from '../config/site';
+import { meta, notJobHunting, projects } from '../lib/content';
 ---
 
-<Base title={meta.pageTitle} description={meta.shareDescription}>
+<Base title={meta.pageTitle} description={JOB_HUNT_MODE ? meta.shareDescription : notJobHunting.shareDescription}>
   <TopBar />
   <main id="top">
     <Hero />

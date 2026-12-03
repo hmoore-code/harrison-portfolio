@@ -5,7 +5,8 @@ import '../styles/global.css';
 import fontUrl from '../../assets/fonts/archivo-variable.woff2?url';
 import { getImage } from 'astro:assets';
 import Toast from '../components/Toast.astro';
-import { isTodo, meta } from '../lib/content';
+import { JOB_HUNT_MODE } from '../config/site';
+import { isTodo, meta, notJobHunting } from '../lib/content';
 import { findImage } from '../lib/assets';
 
 interface Props {
@@ -18,6 +19,9 @@ const { title, description } = Astro.props;
 // Share card: what link previews show in messages and social posts.
 const shareSource = isTodo(meta.shareImage) ? undefined : findImage(meta.shareImage);
 const shareImage = shareSource && (await getImage({ src: shareSource, width: 1200, height: 630, format: 'jpg' }));
+// Job-hunt mode picks the share card's title and description (see docs/job-hunt-mode/ARCHIVE.md).
+const shareTitle = JOB_HUNT_MODE ? meta.shareTitle : notJobHunting.shareTitle;
+const shareDescription = JOB_HUNT_MODE ? meta.shareDescription : notJobHunting.shareDescription;
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const pageUrl = absolute(Astro.url.pathname);
 ---
@@ -35,11 +39,11 @@ const pageUrl = absolute(Astro.url.pathname);
     <meta name="theme-color" content="#FAFAF7" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:title" content={meta.shareTitle} />
-    <meta property="og:description" content={meta.shareDescription} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={meta.shareTitle} />
-    <meta name="twitter:description" content={meta.shareDescription} />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
     {
       shareImage && (
         <>

@@ -1,7 +1,9 @@
 ---
 // Top of page ("Top B"). Sizes here are Harrison's exact design values, so they are
 // plain px rather than the scaled --space-* steps.
-import { hero, meta } from '../lib/content';
+// Job-hunting words show only while JOB_HUNT_MODE is on (see docs/job-hunt-mode/ARCHIVE.md).
+import { JOB_HUNT_MODE } from '../config/site';
+import { hero, meta, notJobHunting } from '../lib/content';
 import { inline } from '../lib/inline';
 import Photo from './Photo.astro';
 import SharePeople from './SharePeople.astro';
@@ -14,9 +16,9 @@ import SharePeople from './SharePeople.astro';
     alt={meta.shareImageAlt}
     eager
   />
-  <h1 id="headline" class="hero__headline">{hero.headline}</h1>
+  <h1 id="headline" class="hero__headline">{JOB_HUNT_MODE ? hero.headline : notJobHunting.headline}</h1>
   <div class="hero__copy">
-    {hero.about.map((p) => <p class="hero__text" set:html={inline(p)} />)}
+    {(JOB_HUNT_MODE ? hero.about : notJobHunting.about).map((p) => <p class="hero__text" set:html={inline(p)} />)}
 
     <div class="hero__group">
       <p class="hero__text" set:html={inline(hero.strengths.leadIn)} />
@@ -32,30 +34,36 @@ import SharePeople from './SharePeople.astro';
       </ul>
     </div>
 
-    <div class="hero__group">
-      <p class="hero__text" set:html={inline(hero.roles.leadIn)} />
-      <ul class="hero__list bullets bullets--star" role="list">
-        {
-          hero.roles.items.map((item) => (
-            <li>
-              <span set:html={inline(item)} />
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    {
+      JOB_HUNT_MODE && (
+        <div class="hero__group">
+          <p class="hero__text" set:html={inline(hero.roles.leadIn)} />
+          <ul class="hero__list bullets bullets--star" role="list">
+            {hero.roles.items.map((item) => (
+              <li>
+                <span set:html={inline(item)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
 
-    <p class="hero__text" set:html={inline(hero.location)} />
+    {JOB_HUNT_MODE && <p class="hero__text" set:html={inline(hero.location)} />}
   </div>
 
-  <div class="hero__share-with">
-    <div class="hero__share-inner">
-      <p class="subheading">{hero.shareWith.leadIn}</p>
-      <SharePeople people={hero.shareWith.people} size={28} />
-    </div>
-  </div>
+  {
+    JOB_HUNT_MODE && (
+      <div class="hero__share-with">
+        <div class="hero__share-inner">
+          <p class="subheading">{hero.shareWith.leadIn}</p>
+          <SharePeople people={hero.shareWith.people} size={28} />
+        </div>
+      </div>
+    )
+  }
 
-  <p class="hero__closing">{hero.closingLine}</p>
+  <p class="hero__closing">{JOB_HUNT_MODE ? hero.closingLine : notJobHunting.closingLine}</p>
 </section>
 
 <style>

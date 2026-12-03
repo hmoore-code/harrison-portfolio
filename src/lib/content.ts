@@ -467,6 +467,33 @@ export const cv = {
   message: required(cvNode, 'Message'),
 };
 
+// The words shown while job-hunt mode is off (JOB_HUNT_MODE in src/config/site.ts). Components pick
+// between these and the job-hunting words above. Always required, so the switch works either way.
+const offNode = section(live, "When I'm not job hunting");
+const offLeadIn = required(offNode, 'Skills box lead-in');
+
+// Keeps the first sentence (the "I can..." sentence) of a skills box intro, then adds the shared lead-in.
+function skillsIntroOff(project: Project): string {
+  const first = project.skillsBox.paragraphs[0]?.match(/^(.+?[.!?])\s+\S/s)?.[1];
+  if (!first) errors.push(`Project "${project.name}": the skills box intro needs a first sentence followed by more text`);
+  return `${first ?? ''} ${offLeadIn}`;
+}
+
+export const notJobHunting = {
+  shareTitle: required(offNode, 'Share card title'),
+  shareDescription: required(offNode, 'Share card description'),
+  headline: required(offNode, 'Headline'),
+  // "About me" with its last paragraph swapped for this one.
+  about: [...hero.about.slice(0, -1), prose(section(offNode, 'About me, last paragraph'))],
+  closingLine: prose(section(offNode, 'Closing line')),
+  trackRecordLabel: required(offNode, 'Track record label'),
+  trackRecordIntro: required(offNode, 'Track record intro'),
+  skillsBoxHeading: required(offNode, 'Skills box heading'),
+  // Each project's skills box intro, by project slug.
+  skillsIntro: Object.fromEntries(projects.map((p) => [p.slug, skillsIntroOff(p)])) as Record<string, string>,
+  footer: required(offNode, 'Footer'),
+};
+
 if (errors.length) {
   throw new Error(
     `\n\ncontent/copy.md has ${errors.length} problem(s):\n` + errors.map((e) => `  - ${e}`).join('\n') + '\n',

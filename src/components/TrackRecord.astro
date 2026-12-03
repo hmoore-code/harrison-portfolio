@@ -2,15 +2,17 @@
 // "Help me find the right team" (#cv), after the projects: the heading, one paragraph, then the
 // CV, Share and Contact buttons.
 // Words come from "## Track record".
-import { trackRecord } from '../lib/content';
+// Job-hunting words show only while JOB_HUNT_MODE is on (see docs/job-hunt-mode/ARCHIVE.md).
+import { JOB_HUNT_MODE } from '../config/site';
+import { notJobHunting, trackRecord } from '../lib/content';
 import { inline } from '../lib/inline';
 import ActionButtons from './ActionButtons.astro';
 ---
 
 <section class="record column" id="cv" aria-labelledby="record-heading">
   <div class="record__intro">
-    <h2 id="record-heading" class="section-heading">{trackRecord.label}</h2>
-    <p set:html={inline(trackRecord.intro)} />
+    <h2 id="record-heading" class="section-heading">{JOB_HUNT_MODE ? trackRecord.label : notJobHunting.trackRecordLabel}</h2>
+    <p set:html={inline(JOB_HUNT_MODE ? trackRecord.intro : notJobHunting.trackRecordIntro)} />
   </div>
 
   <ActionButtons />

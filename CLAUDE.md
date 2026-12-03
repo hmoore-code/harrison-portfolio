@@ -48,6 +48,7 @@ Fields under `## Top of page`: Name, Headline, Location, Main button, Email butt
 - Bulleted lists: always the shared `.bullets` class in global.css (plus `bullets--star`, `bullets--emoji` or `bullets--disc`), indented 20px (24px on desktop), wrapped lines aligned with the text, each item's words in one `<span>`. Not for button lists, name chips or the share drawings.
 
 ## Harrison's decisions (override the brief)
+- Job-hunt mode is OFF (3 December 2026, Harrison got a job): `JOB_HUNT_MODE` in `src/config/site.ts`. Off words are in copy.md under `## When I'm not job hunting`; the job-hunting words stay in copy.md untouched. Never delete either. Full list and originals: `docs/job-hunt-mode/ARCHIVE.md`; turning it back on: `docs/job-hunt-mode/RESTORE.md`; snapshot tag `job-hunt-mode-2026-12`. Some sections below still describe job-hunt mode (e.g. "Help me find the right team", the share box).
 - Project cards show a plain, static, full-colour photo: no pattern covers or scroll effects (removed 4 November 2026). The pattern strip above each pop-up stays.
 - No filters (removed 4 November 2026): all 6 cards always show. The category label (icon + text) stays on cards and pop-ups.
 - Button rows: one row, equal widths, never stacked, all fitting on one line at 320px, 44px+ tall. "Help me find the right team" section: CV, Share, Contact (`ActionButtons`). Pop-ups: Share, Contact. These are blue pills (`pill--cta`); every other pill is an outline on white. Labels come from copy.md.

@@ -1,12 +1,14 @@
 ---
 // The footer line about how the site was made, from "Footer" under "## Contact and footer".
 // Shown at the foot of the page and of every pop-up: small but legible, centred.
-import { contact, isTodo } from '../lib/content';
+// While job-hunt mode is off, the line drops the website offer and its link (see docs/job-hunt-mode/ARCHIVE.md).
+import { JOB_HUNT_MODE } from '../config/site';
+import { contact, isTodo, notJobHunting } from '../lib/content';
 import { inline } from '../lib/inline';
 import Todo from './Todo.astro';
 ---
 
-{isTodo(contact.footer) ? <Todo text={contact.footer.todo} /> : <p class="site-credit" set:html={inline(contact.footer)} />}
+{!JOB_HUNT_MODE ? <p class="site-credit" set:html={inline(notJobHunting.footer)} /> : isTodo(contact.footer) ? <Todo text={contact.footer.todo} /> : <p class="site-credit" set:html={inline(contact.footer)} />}
 
 <style>
   .site-credit {

@@ -946,3 +946,24 @@ I first met Harrison at the BGV accelerator programme and was struck by his visi
 ## CV
 
 - Message: Come back shortly, I'm just giving my CV a revamp!
+
+## When I'm not job hunting
+
+The site shows these words while job-hunt mode is off (the switch in src/config/site.ts). The job-hunting words above stay exactly as they are, ready for when the switch is turned back on. While it is off, the site also hides the roles list, the location line, the "Share this site with" box and the skills box closing line.
+
+- Share card title: Harrison Moore: selected projects on learning and collaboration
+- Share card description: I build learning experiences, collaboration tools and cultural artefacts that help people connect, learn and do their best work. See my projects.
+- Headline: Hey, I'm Harrison, I design experiences that help people learn and do their best work
+- Track record label: Get in touch
+- Track record intro: I'm a people-loving, end-to-end builder who combines user research, creative production, coaching and mentoring.
+- Skills box heading: Where these skills apply
+- Skills box lead-in: These skills also apply to problems like:
+- Footer: 🎨 I built this website myself, from concept to copywriting to coding in Claude.
+
+### About me, last paragraph
+
+I've been an electrician, an artist, a VC-backed founder, and I've studied at the world's best art and design schools.
+
+### Closing line
+
+Below are selected projects that showcase my experience. You can view my CV for a more in-depth look.

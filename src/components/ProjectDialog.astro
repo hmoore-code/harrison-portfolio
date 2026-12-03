@@ -2,7 +2,8 @@
 // One project's case study, opened from its card as a sheet (phone) or centred panel (desktop).
 // dialogs.ts handles opening, closing, the URL hash and the back button.
 import { getImage } from 'astro:assets';
-import { buttonIn, graphicIn, hero, imageIn, isTodo, projectsIntro, topBar, type Project } from '../lib/content';
+import { JOB_HUNT_MODE } from '../config/site';
+import { buttonIn, graphicIn, hero, imageIn, isTodo, notJobHunting, projectsIntro, topBar, type Project } from '../lib/content';
 import { basename } from '../lib/content';
 import { findImage, findPdf, findSvg, findVideo, isVideo } from '../lib/assets';
 import { resolveTarget } from '../lib/links';
@@ -51,7 +52,11 @@ const wideLead = [
 // A project's logo (Logo field) shows in the Organisation square instead of the name; screen readers still hear the name.
 const logoSvg = project.logo && findSvg(project.logo);
 // The 🫵 at the end of "The skills I could bring to your team 🫵" jabs every 4 seconds.
-const [, skillsHeading, pointing] = project.skillsBox.heading.match(/^(.*?)\s*(🫵\S*)?$/u) ?? [, project.skillsBox.heading];
+// While job-hunt mode is off, the skills box gets a neutral heading (no 🫵) and intro, and no closing ask
+// (see docs/job-hunt-mode/ARCHIVE.md).
+const skillsBoxHeading = JOB_HUNT_MODE ? project.skillsBox.heading : notJobHunting.skillsBoxHeading;
+const skillsBoxParagraphs = JOB_HUNT_MODE ? project.skillsBox.paragraphs : [notJobHunting.skillsIntro[project.slug]];
+const [, skillsHeading, pointing] = skillsBoxHeading.match(/^(.*?)\s*(🫵\S*)?$/u) ?? [, skillsBoxHeading];
 const titleId = `${project.slug}-title`;
 const facts = [
   { label: 'Organisation', value: project.organisation },
@@ -211,7 +216,7 @@ const extras = project.extras.map((extra) => ({
       {pointing && ' '}
       {pointing && <span class="point" aria-hidden="true">{pointing}</span>}
     </h3>
-    {project.skillsBox.paragraphs.map((p) => <p set:html={inline(p)} />)}
+    {skillsBoxParagraphs.map((p) => <p set:html={inline(p)} />)}
     {
       project.skillsBox.bullets.length > 0 && (
         <ul class="bullets bullets--star" role="list">
@@ -223,7 +228,7 @@ const extras = project.extras.map((extra) => ({
         </ul>
       )
     }
-    <p class="skills-box__closing" set:html={inline(projectsIntro.skillsBoxClosingLine)} />
+    {JOB_HUNT_MODE && <p class="skills-box__closing" set:html={inline(projectsIntro.skillsBoxClosingLine)} />}
     <div class="skills-box__actions">
       <button
         class="pill pill--cta"
