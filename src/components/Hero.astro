@@ -205,19 +205,17 @@ import SharePeople from './SharePeople.astro';
       font-size: var(--size-section);
     }
 
+    /* Under the photo and introduction, 2 halves: on the left the strengths, in the same light list
+       style as on phones; on the right the closing line, its top level with "Skills-wise". */
     .hero__strengths {
+      grid-column: 1;
       margin-top: 34px;
-      max-width: none;
-    }
-
-    /* The 5 strengths in the same light list style as on phones, flowed into 3 columns. */
-    .hero__strengths .hero__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px 40px;
     }
 
     .hero__closing {
-      margin-top: 12px;
+      grid-column: 2;
+      align-self: start;
+      margin-top: 34px;
     }
   }
 </style>
