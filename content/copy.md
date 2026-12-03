@@ -524,7 +524,7 @@ Sequence images with captions or short reflections to tell a visual story.
 
 - Benefits: Speaks directly to readers visually; text can be minimal but should add essential insights.
 - Example: Bieke Depoorter's 'As it May Be'
-- Example link: https://biekedepoorter.com/works%2Fas-it-may-be/overlay/works/as-it-may-be/images
+- Example link: https://phmuseum.com/projects/as-it-may-be
 
 ##### 🎭 Satire Piece
 
@@ -628,7 +628,7 @@ Explores personal uncertainty, transformation, and existential questioning in a 
 
 - Benefits: Good for introspection, voice, and emotional honesty while embracing storytelling.
 - Example: Vinay Hiremath's 'I am rich and have no idea what to do with my life'
-- Example link: https://vinay.sh/i-am-rich-and-have-no-idea-what-to-do-with-my-life/
+- Example link: https://eriktorenberg.substack.com/p/i-am-rich-and-have-no-idea-what-to
 
 ### The skills I could bring to your team 🫵
 
