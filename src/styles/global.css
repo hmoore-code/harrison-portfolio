@@ -376,3 +376,52 @@ html:has(dialog[open]) {
   flex-direction: column;
   gap: var(--space-2);
 }
+
+/* ---------- tablet and desktop (December 2026) ----------
+   Mobile first: everything above this line is the phone layout, unchanged. Nothing below applies
+   under 768px. The tablet step widens the page; from 1024px the full desktop layout (1200px of
+   content) takes over. Text keeps to --measure (about 70 characters a line) however wide the page. */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --column: 960px;
+    --measure: 38rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    /* 1200px of content plus the gutters. */
+    --column: calc(1200px + 2 * var(--gutter));
+  }
+}
+
+/* Gentle hover effects, only for a mouse or trackpad on a tablet-sized screen or bigger. Colour
+   changes always; movement only for people who haven't asked their device for less motion. */
+@media (min-width: 768px) and (hover: hover) {
+  .pill,
+  .link-pill,
+  .tab {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .pill:hover,
+  .link-pill:hover,
+  .tab:not([aria-selected='true']):hover {
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  a:not(.pill, .link-pill):hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pill:hover,
+  .link-pill:hover,
+  .tab:not([aria-selected='true']):hover {
+    transform: translateY(-2px);
+  }
+}

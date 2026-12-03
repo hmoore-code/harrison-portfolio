@@ -309,6 +309,8 @@ One-to-many prompts like this are an amazing way to get a glimpse of people's **
 
 - List label: 30 six-word life stories, swipe to read
 - Card number: {number} of {total}
+- Previous button: Previous stories
+- Next button: Next stories
 
 - Dad examines life 4 purpose fun.
 - Rootless living via countries & domains.

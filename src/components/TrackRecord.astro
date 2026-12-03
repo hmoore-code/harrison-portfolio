@@ -39,4 +39,20 @@ import ActionButtons from './ActionButtons.astro';
     font-size: var(--size-body);
     line-height: 1.55;
   }
+
+  /* Tablet and desktop: the paragraph keeps a readable line length and the 3 buttons a sensible width. */
+  @media (min-width: 768px) {
+    .record {
+      padding-top: 72px;
+      padding-bottom: 88px;
+    }
+
+    .record__intro p {
+      max-width: var(--measure);
+    }
+
+    .record :global(.actions) {
+      max-width: 560px;
+    }
+  }
 </style>

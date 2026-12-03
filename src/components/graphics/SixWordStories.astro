@@ -1,9 +1,11 @@
 ---
 // The swipe strip of 6-word life stories inside the prompt library's "What I did"
 // (design/14-prompts-popup.html). Words come from "#### 6-word stories" in copy.md: a List label
-// for screen readers, a Card number pattern ("{number} of {total}"), then 1 story per line.
-// The 2 colours are this graphic's own.
+// for screen readers, a Card number pattern ("{number} of {total}"), the Previous and Next button
+// names (heard by screen readers; the buttons show arrows, on desktops only), then 1 story per line.
+// The 2 colours are this graphic's own. Desktops show 3 cards at a time, moved by the arrow buttons.
 import { optional, type MdNode } from '../../lib/content';
+import Icon from '../Icon.astro';
 
 interface Props {
   node: MdNode;
@@ -18,25 +20,53 @@ function field(label: string) {
 
 const listLabel = field('List label');
 const cardNumber = field('Card number');
-// Every line that isn't one of the 2 fields is a story (some stories have a colon in them).
-const stories = node.bullets
-  .filter((b) => !['list label', 'card number'].includes(b.label?.toLowerCase() ?? ''))
-  .map((b) => b.raw);
+const previousButton = field('Previous button');
+const nextButton = field('Next button');
+// Every line that isn't one of the 4 fields is a story (some stories have a colon in them).
+const fieldLabels = ['list label', 'card number', 'previous button', 'next button'];
+const stories = node.bullets.filter((b) => !fieldLabels.includes(b.label?.toLowerCase() ?? '')).map((b) => b.raw);
 if (!stories.length) throw new Error(`copy.md: "${node.heading}" has no stories`);
 const numbered = (n: number) =>
   cardNumber.replace('{number}', String(n)).replace('{total}', String(stories.length));
 ---
 
-<ul class="stories" role="list" aria-label={listLabel} tabindex="0">
-  {
-    stories.map((story, i) => (
-      <li class="stories__card">
-        <p class="stories__text">“{story}”</p>
-        <p class="stories__number">{numbered(i + 1)}</p>
-      </li>
-    ))
-  }
-</ul>
+<!-- The wrapper and buttons add nothing on phones and tablets (display: contents and none). -->
+<div class="stories-strip" data-stories>
+  <ul class="stories" role="list" aria-label={listLabel} tabindex="0" data-stories-list>
+    {
+      stories.map((story, i) => (
+        <li class="stories__card">
+          <p class="stories__text">“{story}”</p>
+          <p class="stories__number">{numbered(i + 1)}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="stories__controls">
+    <button class="stories__arrow stories__arrow--back" type="button" data-stories-move="-1">
+      <Icon name="arrow" />
+      <span class="visually-hidden">{previousButton}</span>
+    </button>
+    <button class="stories__arrow" type="button" data-stories-move="1">
+      <Icon name="arrow" />
+      <span class="visually-hidden">{nextButton}</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  // The arrow buttons move the strip on by a whole view of cards (3 on desktops), or back.
+  document.querySelectorAll<HTMLElement>('[data-stories]').forEach((strip) => {
+    const list = strip.querySelector<HTMLElement>('[data-stories-list]')!;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    strip.querySelectorAll<HTMLButtonElement>('[data-stories-move]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const direction = Number(button.dataset.storiesMove);
+        list.scrollBy({ left: direction * list.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      });
+    });
+  });
+</script>
 
 <style>
   /* Runs edge to edge of the pop-up; each card snaps to the text's left edge, the next one peeking in. */
@@ -80,5 +110,68 @@ const numbered = (n: number) =>
     margin: 0;
     font-size: var(--size-label);
     font-weight: 700;
+  }
+
+  .stories-strip {
+    display: contents;
+  }
+
+  .stories__controls {
+    display: none;
+  }
+
+  /* Desktop: 3 cards in view within the column, moved along by 2 round arrow buttons underneath. */
+  @media (min-width: 1024px) {
+    .stories-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 10px 0;
+    }
+
+    .stories {
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      scroll-padding: 0;
+    }
+
+    .stories__card {
+      width: calc((100% - 2 * 16px) / 3);
+      min-height: 220px;
+    }
+
+    .stories__text {
+      font-size: 28px;
+    }
+
+    .stories__controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .stories__arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .stories__arrow--back :global(svg) {
+      transform: scaleX(-1);
+    }
+  }
+
+  @media (min-width: 1024px) and (hover: hover) {
+    .stories__arrow:hover {
+      box-shadow: 0 3px 0 var(--ink);
+    }
   }
 </style>

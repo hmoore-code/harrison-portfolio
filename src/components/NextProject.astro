@@ -51,4 +51,12 @@ const count = projectsIntro.projectCount
     gap: 10px;
     white-space: nowrap;
   }
+
+  /* Tablet and desktop: the button its natural width, centred under the stars. */
+  @media (min-width: 768px) {
+    .next-project__button {
+      align-self: center;
+      min-width: 320px;
+    }
+  }
 </style>

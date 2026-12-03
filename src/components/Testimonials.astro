@@ -2,6 +2,8 @@
 // Testimonials as a carousel (design/18-homepage.html): one quote at a time, then a row of name pills.
 // Each quote shows for max(7, round(words / 3.3) + 3) seconds and moves on by itself, looping.
 // Holding the quote pauses; swiping or tapping a name moves and restarts the countdown.
+// Tablets show 2 quotes at a time and desktops 3, side by side: the chosen name's quote first, the
+// next ones after it. They stay up for all their reading times together, then move on a whole set.
 // Words come from "## Quotes": each "### Name" with its Role and quote.
 import { testimonials } from '../lib/content';
 
@@ -67,6 +69,13 @@ const slides = testimonials.quotes.map((t, i) => ({
     const pills = [...carousel.querySelectorAll<HTMLButtonElement>('[data-pick]')];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+    // How many quotes show side by side: 1 on phones, 2 on tablets, 3 on desktops.
+    const tablet = window.matchMedia('(min-width: 768px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const perView = () => Math.min(slides.length, desktop.matches ? 3 : tablet.matches ? 2 : 1);
+    const inView = () => Array.from({ length: perView() }, (_, k) => (current + k) % slides.length);
+    const duration = () => inView().reduce((sum, i) => sum + Number(slides[i].dataset.seconds), 0);
+
     let current = 0;
     let elapsed = 0; // seconds shown so far
     let held = false; // finger or mouse held down on the quote
@@ -77,10 +86,17 @@ const slides = testimonials.quotes.map((t, i) => ({
     function show(index: number) {
       current = (index + slides.length) % slides.length;
       elapsed = 0;
-      slides.forEach((slide, i) => (slide.hidden = i !== current));
+      const shown = inView();
+      slides.forEach((slide, i) => {
+        slide.hidden = !shown.includes(i);
+        // Keeps quotes that wrap past the last one in reading order (the last, then the first).
+        if (shown.length > 1) slide.style.order = String(Math.max(0, shown.indexOf(i)));
+      });
       pills.forEach((pill, i) => {
         if (i === current) pill.setAttribute('aria-current', 'true');
         else pill.removeAttribute('aria-current');
+        // The other names whose quotes are showing too.
+        pill.toggleAttribute('data-in-view', i !== current && shown.includes(i));
         pill.style.setProperty('--progress', '0');
       });
       // Bring the chosen name into view by scrolling the row only, never the page.
@@ -94,15 +110,18 @@ const slides = testimonials.quotes.map((t, i) => ({
       last = now;
       if (!held && !focused && document.visibilityState === 'visible') {
         elapsed += step;
-        const duration = Number(slides[current].dataset.seconds);
-        if (elapsed >= duration) show(current + 1);
-        else pills[current].style.setProperty('--progress', String(elapsed / duration));
+        const seconds = duration();
+        if (elapsed >= seconds) show(current + perView());
+        else pills[current].style.setProperty('--progress', String(elapsed / seconds));
       }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
 
     pills.forEach((pill, i) => pill.addEventListener('click', () => show(i)));
+    // Turning a tablet or resizing the window changes how many fit: show the right number again.
+    [tablet, desktop].forEach((query) => query.addEventListener('change', () => show(current)));
+    if (perView() > 1) show(0);
 
     // Hold to pause; swipe left or right to move on or back.
     slidesBox.addEventListener('pointerdown', (event) => {
@@ -112,7 +131,7 @@ const slides = testimonials.quotes.map((t, i) => ({
     const letGo = (event: PointerEvent) => {
       if (startX !== null && event.type === 'pointerup') {
         const dx = event.clientX - startX;
-        if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1) * perView());
       }
       held = false;
       startX = null;
@@ -252,6 +271,57 @@ const slides = testimonials.quotes.map((t, i) => ({
   @media (prefers-reduced-motion: reduce) {
     .name-pill__bar {
       display: none;
+    }
+  }
+
+  /* Tablet and desktop: 2 or 3 quotes side by side, the same height, names lined up along the bottom. */
+  @media (min-width: 768px) {
+    .testimonials {
+      padding: 72px 0 80px;
+    }
+
+    .testimonials__inner {
+      gap: 32px;
+    }
+
+    .carousel {
+      gap: 32px;
+    }
+
+    .carousel__slides {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .testimonial figcaption {
+      margin-top: auto;
+    }
+
+    /* The names of the other quotes on show: outlined in blue. */
+    .name-pill[data-in-view] {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+  }
+
+  /* Desktop: 3 quotes, and every name in view at once, wrapping onto more rows. */
+  @media (min-width: 1024px) {
+    .carousel__slides {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .carousel__names {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+
+  @media (min-width: 768px) and (hover: hover) {
+    .name-pill:not([aria-current='true']):hover {
+      border-color: var(--blue);
+      color: var(--blue);
     }
   }
 </style>

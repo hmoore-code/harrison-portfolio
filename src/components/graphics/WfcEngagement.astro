@@ -405,4 +405,62 @@ const tabs = [
     margin-top: 4px;
   }
 
+  /* Desktop: the 5 steps as a grid (3, then 2 centred under them), joined across by short wavy
+     lines; the 2 ratings side by side; the buttons their natural width. */
+  @media (min-width: 1024px) {
+    .wfc__text {
+      max-width: var(--measure);
+    }
+
+    .wfc__panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 24px;
+    }
+
+    .wfc__panel > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .wfc__panel > .rating {
+      grid-column: auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 28px 32px;
+    }
+
+    .step {
+      grid-column: span 2;
+      grid-template-columns: none;
+      align-content: start;
+      row-gap: 12px;
+    }
+
+    .step:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    /* The wavy joins run sideways between steps in the same row. */
+    .step + .step::before {
+      top: 30px;
+      left: -31px;
+      width: 30px;
+      height: 10px;
+      background: url('../../../assets/svg/rule-wavy.svg') 0 0 / 350px 10px no-repeat;
+    }
+
+    .step:nth-child(4)::before {
+      display: none;
+    }
+
+    .wfc__button {
+      justify-self: start;
+      width: auto;
+      padding: 0 24px;
+    }
+  }
+
 </style>

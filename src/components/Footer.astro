@@ -56,4 +56,17 @@ import SiteCredit from './SiteCredit.astro';
     padding-top: 32px;
     padding-bottom: 48px;
   }
+
+  /* Tablet and desktop: the stars and buttons centred, the buttons a sensible width rather than the
+     full width of the page. */
+  @media (min-width: 768px) {
+    .page-end__top {
+      align-items: center;
+      padding-top: 56px;
+    }
+
+    .page-end__top .pill {
+      width: min(100%, 420px);
+    }
+  }
 </style>

@@ -84,6 +84,21 @@ const storyVideos = new Map(
   ),
 );
 
+// On desktops the pull quote sits beside the opening text of "The impact" (or the last part, if a
+// project has no part of that name): its heading and the paragraphs before its first picture,
+// graphic or button. On phones it stays at the end of the story, as before.
+const impactIndex = (() => {
+  const found = project.story.findIndex((part) => /impact/i.test(part.heading));
+  return found === -1 ? project.story.length - 1 : found;
+})();
+const isPlainText = (block: (typeof project.story)[number]['blocks'][number]) =>
+  'list' in block || !(buttonIn(block.paragraph) || graphicIn(block.paragraph) || imageIn(block.paragraph));
+const impactBlocks = project.story[impactIndex]?.blocks ?? [];
+const firstNonText = impactBlocks.findIndex((block) => !isPlainText(block));
+const impactLead = firstNonText === -1 ? impactBlocks.length : firstNonText;
+// Words joined by slashes ("teacher/coach/enthusiast") may wrap after each slash.
+const quoteParts = project.pullQuote.quote.replace(/^["“]|["”]$/g, '').split('/');
+
 const extras = project.extras.map((extra) => ({
   ...extra,
   resolved: extra.link ? resolveTarget(extra.link, project.slug) : null,
@@ -96,6 +111,7 @@ const extras = project.extras.map((extra) => ({
   label={project.filter.label}
   filterId={project.filter.id}
   cover={project.filter.cover}
+  wide
 >
   <header class="sheet__intro">
     <h2 id={titleId} class="sheet__title">{project.title}</h2>
@@ -123,16 +139,23 @@ const extras = project.extras.map((extra) => ({
     }
   </dl>
 
+  <!-- Everything after the facts. On phones and tablets it adds nothing (display: contents); on desktops
+       it's the main column beside the facts sidebar. -->
+  <div class="sheet__main">
   <Photo class:list={['sheet__lead', wideLead && 'sheet__lead--wide']} image={project.popupImage} alt={project.popupImageAlt} sizes="(min-width: 760px) 680px, 100vw" />
 
   {
-    project.story.map((part) => (
-      <section class="story">
+    project.story.map((part, partIndex) => (
+      <section
+        class:list={['story', partIndex === impactIndex && 'story--impact']}
+        style={partIndex === impactIndex ? `--impact-rows: ${impactLead + 1}; --impact-span: ${impactLead + 2}` : undefined}
+      >
         <h3 class="subheading">{part.heading}</h3>
-        {part.blocks.map((block) => {
+        {part.blocks.map((block, blockIndex) => {
+          const besideQuote = partIndex === impactIndex && blockIndex < impactLead;
           if ('list' in block)
             return (
-              <ul class="story__list bullets bullets--disc" role="list">
+              <ul class:list={['story__list bullets bullets--disc', besideQuote && 'story__beside']} role="list">
                 {block.list.map((item) => (
                   <li>
                     <span set:html={inline(item)} />
@@ -190,22 +213,24 @@ const extras = project.extras.map((extra) => ({
               sizes="(min-width: 760px) 640px, 100vw"
             />
           ) : (
-            <p set:html={inline(p)} />
+            <p class:list={[besideQuote && 'story__beside']} set:html={inline(p)} />
           );
         })}
+        {
+          partIndex === impactIndex && (
+            <figure class="pull-quote pull-quote--beside">
+              <blockquote>“{quoteParts.map((part, i) => (i ? [<>/<wbr /></>, part] : part))}”</blockquote>
+              <figcaption>{project.pullQuote.credit}</figcaption>
+            </figure>
+          )
+        }
       </section>
     ))
   }
 
-  <figure class="pull-quote">
+  <figure class="pull-quote pull-quote--end">
     <blockquote>
-      “{
-        // Words joined by slashes ("teacher/coach/enthusiast") may wrap after each slash.
-        project.pullQuote.quote
-          .replace(/^["“]|["”]$/g, '')
-          .split('/')
-          .map((part, i) => (i ? [<>/<wbr /></>, part] : part))
-      }”
+      “{quoteParts.map((part, i) => (i ? [<>/<wbr /></>, part] : part))}”
     </blockquote>
     <figcaption>{project.pullQuote.credit}</figcaption>
   </figure>
@@ -293,6 +318,7 @@ const extras = project.extras.map((extra) => ({
       </section>
     )
   }
+  </div>
 </Sheet>
 
 <style>
@@ -583,5 +609,184 @@ const extras = project.extras.map((extra) => ({
     margin: 0;
     font-size: var(--size-body);
     line-height: 1.55;
+  }
+
+  /* ---------- tablet and desktop ---------- */
+
+  /* Phones and tablets: the main column wrapper adds nothing, and the quote beside "The impact" is
+     hidden (the quote shows once, at the end of the story). */
+  .sheet__main {
+    display: contents;
+  }
+
+  .pull-quote--beside {
+    display: none;
+  }
+
+  /* Tablet and desktop: text keeps a readable line length; the lead photo is less of a letterbox. */
+  @media (min-width: 768px) {
+    .story > p,
+    .story__list,
+    .exhibitions,
+    .skills-box p {
+      max-width: var(--measure);
+    }
+
+    :global(.sheet__lead) {
+      height: 360px;
+    }
+
+    .story__button {
+      align-self: flex-start;
+      padding: 0 24px;
+    }
+  }
+
+  /* Wide desktop (1280px and up): the title across the top, the facts as a sidebar that stays in
+     view while the story scrolls in the main column beside it. */
+  @media (min-width: 1280px) {
+    .sheet__intro {
+      grid-column: 1 / -1;
+    }
+
+    .sheet__main {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      min-width: 0;
+    }
+
+    /* The 3 facts stacked: wavy lines round the box and between the facts. Sticks just below the
+       pop-up's bar. */
+    .facts {
+      position: sticky;
+      top: 88px;
+      grid-template-columns: none;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      background:
+        url('../../assets/svg/rule-wavy.svg') top / 100% 10px no-repeat,
+        url('../../assets/svg/rule-wavy.svg') bottom / 100% 10px no-repeat,
+        url('../../assets/svg/wave-v.svg') left / 10px 100% no-repeat,
+        url('../../assets/svg/wave-v.svg') right / 10px 100% no-repeat,
+        url('../../assets/svg/rule-wavy.svg') 0 33.4% / 100% 10px no-repeat,
+        url('../../assets/svg/rule-wavy.svg') 0 66.6% / 100% 10px no-repeat;
+    }
+
+    .facts__square {
+      min-height: 120px;
+      padding: 16px 18px;
+    }
+
+    .facts dd {
+      font-size: var(--size-small);
+    }
+  }
+
+  /* Desktop (1024px and up): pieces of the story side by side, in a main column at least 800px wide. */
+  @media (min-width: 1024px) {
+    /* Square pictures in the story would be as tall as the column is wide: keep them to the text's width. */
+    .story :global(.story__image:not(.story__image--wide, .story__image--whole)) {
+      max-width: var(--measure);
+    }
+
+    /* Pictures shown whole (like the tall phone screenshot or the tapestry) stay a sensible height. */
+    .story :global(.story__image.story__image--whole),
+    .story__figure :global(img) {
+      width: auto;
+      max-height: 680px;
+    }
+
+    /* "The impact": its heading and opening text on the left, the pull quote beside them; pictures
+       and graphics after them run the full width. */
+    /* One row for the heading and each opening paragraph, then a spare row that soaks up any extra
+       height when the quote is taller than the text, so the text stays together. */
+    .story--impact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      grid-template-rows: repeat(var(--impact-rows, 1), auto) 1fr;
+      column-gap: 48px;
+      row-gap: 12px;
+      align-items: start;
+    }
+
+    .story--impact > :global(*) {
+      grid-column: 1 / -1;
+    }
+
+    .story--impact > .subheading,
+    .story--impact > .story__beside {
+      grid-column: 1;
+    }
+
+    .pull-quote--beside {
+      display: block;
+      grid-column: 2;
+      grid-row: 1 / span var(--impact-span, 3);
+      padding-left: 28px;
+      border-left: var(--line);
+    }
+
+    .pull-quote--end {
+      display: none;
+    }
+
+    /* A short list in the story (the writing workshop's 3 questions): side by side, in white boxes. */
+    .story__list:has(> li:nth-child(3)):not(:has(> li:nth-child(5))) {
+      display: grid;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      gap: 14px;
+      max-width: none;
+      margin: 8px 0;
+      padding: 0;
+    }
+
+    .story__list:has(> li:nth-child(3)):not(:has(> li:nth-child(5))) > li {
+      display: block;
+      padding: 18px 20px;
+      border: var(--line);
+      border-radius: var(--radius-inner);
+      background: var(--white);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .story__list:has(> li:nth-child(3)):not(:has(> li:nth-child(5))) > li::before {
+      display: none;
+    }
+
+    /* "Where these skills apply": the heading, intro and buttons on the left, the 5 problems on the right. */
+    /* Rows: heading, intro, then a stretchy row so extra height from the list goes above the buttons,
+       not between the heading and intro. Job-hunt mode adds the closing line as another row. */
+    .skills-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 48px;
+      row-gap: 12px;
+      padding: 48px 44px;
+    }
+
+    .skills-box:has(.skills-box__closing) {
+      grid-template-rows: auto auto auto 1fr;
+    }
+
+    .skills-box > :global(*) {
+      grid-column: 1;
+    }
+
+    .skills-box ul {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: center;
+    }
+
+    .skills-box:has(.skills-box__closing) ul {
+      grid-row: 1 / span 4;
+    }
+
+    .skills-box__actions {
+      align-self: end;
+    }
   }
 </style>

@@ -93,4 +93,42 @@ const label = `${title}: ${lines.map((line) => line.text).join(' ')}`;
     border-bottom: 2px dotted #b8a99b;
     transform: translateY(-4px);
   }
+
+  /* Desktop: the 4 parts as a row of 4, each with its blank underneath, divided by thin lines. */
+  @media (min-width: 1024px) {
+    .nvc {
+      padding: 22px 22px 20px;
+    }
+
+    .nvc__card {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      padding: 20px 0;
+    }
+
+    /* The lead words on top; the blank and anything after it (the question mark) underneath. */
+    .nvc__line {
+      display: block;
+      padding: 0 18px;
+      font-size: 20px;
+    }
+
+    .nvc__line + .nvc__line {
+      border-left: 1px solid #d9cdbb;
+    }
+
+    .nvc__line span {
+      white-space: normal;
+    }
+
+    .nvc__line span:first-child {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .nvc__dots {
+      display: none;
+    }
+  }
 </style>

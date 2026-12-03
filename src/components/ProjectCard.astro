@@ -160,4 +160,63 @@ const headingId = `card-${project.slug}`;
     gap: var(--space-3);
   }
 
+  /* Tablet and desktop: cards sit 2 across. Each fills its row's height, with the button pinned to
+     the bottom so buttons in a row line up; the photos are all the same height. */
+  @media (min-width: 768px) {
+    .card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card__body {
+      flex: 1;
+    }
+
+    .card__actions {
+      margin-top: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .card :global(.card__image) {
+      height: 300px;
+    }
+  }
+
+  /* Hover (mouse only): the card lifts with a soft shadow and its photo zooms a touch inside its
+     frame. The photo's bottom line moves to the text panel so the zoom can't cover it. */
+  @media (min-width: 768px) and (hover: hover) {
+    .card {
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 28px rgb(17 17 17 / 14%);
+    }
+
+    .card :global(.card__image) {
+      border-bottom: 0;
+      transition: transform 0.4s ease;
+    }
+
+    .card__body {
+      position: relative;
+      z-index: 1;
+      border-top: var(--line);
+      background: var(--white);
+    }
+  }
+
+  @media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card:hover :global(.card__image) {
+      transform: scale(1.04);
+    }
+  }
+
 </style>

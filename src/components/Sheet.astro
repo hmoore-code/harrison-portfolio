@@ -17,12 +17,15 @@ interface Props {
   compact?: boolean;
   // A project pop-up's backdrop on phones uses its filter's cover pattern, like its card.
   cover?: 'wavy' | 'straight' | 'contour';
+  // Project pop-ups: wider on tablets, and on desktops a floating panel up to 1200px wide with a
+  // sidebar. Other pop-ups (the CV) stay 720px wide on every screen.
+  wide?: boolean;
 }
 
-const { id, labelledby, label, filterId, parent, cover, compact } = Astro.props;
+const { id, labelledby, label, filterId, parent, cover, compact, wide } = Astro.props;
 ---
 
-<dialog class:list={['sheet', compact && 'sheet--compact']} id={id} aria-labelledby={labelledby} data-dialog data-parent={parent} data-cover={cover}>
+<dialog class:list={['sheet', compact && 'sheet--compact', wide && 'sheet--wide']} id={id} aria-labelledby={labelledby} data-dialog data-parent={parent} data-cover={cover}>
   <div class="sheet__bar">
     {
       label && (
@@ -182,5 +185,47 @@ const { id, labelledby, label, filterId, parent, cover, compact } = Astro.props;
     font-weight: 800;
     font-stretch: 62%;
     line-height: 0.86;
+  }
+
+  /* Tablet: pop-ups other than projects keep their 720px width as the page gets wider. */
+  @media (min-width: 768px) {
+    .sheet:not(.sheet--wide) {
+      max-width: 720px;
+    }
+  }
+
+  /* Desktop: a project pop-up floats as a panel up to 1200px wide, with a margin all round. From
+     1280px wide, the title runs across the top, then the facts sidebar beside the main column. */
+  @media (min-width: 1024px) {
+    .sheet--wide {
+      inset: 40px 0;
+      width: calc(100% - 80px);
+      max-width: 1200px;
+      border: var(--line);
+      border-radius: var(--radius-sheet);
+    }
+
+    .sheet--wide .sheet__bar {
+      padding: var(--space-3) 48px var(--space-2);
+    }
+
+    .sheet--wide .sheet__body {
+      padding: 0 48px 72px;
+    }
+
+    .sheet--wide .sheet__footer {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+  }
+
+  /* Wide desktop: room for the facts sidebar beside the main column. */
+  @media (min-width: 1280px) {
+    .sheet--wide .sheet__body {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 40px 56px;
+      align-items: start;
+    }
   }
 </style>

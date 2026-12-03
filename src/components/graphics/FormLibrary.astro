@@ -209,4 +209,24 @@ const first = Math.min(2, libraryForms.length - 1);
   .library__button:focus-visible {
     outline-offset: -4px;
   }
+
+  /* Desktop: the heading and explanation on the left, the form card beside them. */
+  @media (min-width: 1024px) {
+    .form-library {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      column-gap: 40px;
+      row-gap: 14px;
+      align-items: start;
+    }
+
+    .form-library > :global(*) {
+      grid-column: 1;
+    }
+
+    .library {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+  }
 </style>
