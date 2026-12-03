@@ -223,7 +223,7 @@ I can convene groups whose interests don't necessarily align, find goals they sh
 - Evidence link: https://tempr-taupe.vercel.app/
 - Image: tempr-home.jpg (your screenshot of the Tempr welcome screen on a phone)
 - Image alt text: Tempr on a phone, with the welcome message "Tell me about an issue you're facing"
-- Pop-up image: tempr-on-phone.png
+- Pop-up image: tempr-on-phone-2x.png
 - Pop-up image alt text: Tempr open on a phone, lying on a table beside 2 glasses of iced drink
 
 ### The challenge
@@ -764,6 +764,8 @@ I can develop creative solutions by researching in the field, design for partici
 - Heading: Testimonials
 - Carousel description: carousel
 - Names label: Choose a testimonial
+- Previous button: Previous testimonials
+- Next button: Next testimonials
 
 ### Judy Murdoch
 

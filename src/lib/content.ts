@@ -446,6 +446,9 @@ export const testimonials = {
   heading: required(quotesNode, 'Heading'),
   carouselDescription: required(quotesNode, 'Carousel description'),
   namesLabel: required(quotesNode, 'Names label'),
+  // The arrow buttons on tablets and desktops, heard by screen readers (the buttons show arrows).
+  previousButton: required(quotesNode, 'Previous button'),
+  nextButton: required(quotesNode, 'Next button'),
   quotes: quotesNode.children.map((node): Testimonial => {
     const quote = node.paragraphs.join(' ');
     if (!quote) errors.push(`Testimonial "${node.heading}" has no quote`);

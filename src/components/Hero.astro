@@ -206,34 +206,14 @@ import SharePeople from './SharePeople.astro';
     }
 
     .hero__strengths {
-      gap: 18px;
       margin-top: 34px;
       max-width: none;
     }
 
-    /* The 5 strengths as a row of white cards, each with its emoji above the words. */
+    /* The 5 strengths in the same light list style as on phones, flowed into 3 columns. */
     .hero__strengths .hero__list {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-      padding: 0;
-    }
-
-    .hero__strengths .hero__list > li {
-      grid-template-columns: none;
-      align-content: start;
-      gap: 10px;
-      padding: 18px 16px 20px;
-      border: var(--line);
-      border-radius: var(--radius-inner);
-      background: var(--white);
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .hero__strengths .hero__list :global(.bullets__marker) {
-      font-size: 28px;
-      line-height: 1;
-      text-align: left;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 40px;
     }
 
     .hero__closing {

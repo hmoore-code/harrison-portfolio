@@ -23,6 +23,9 @@ const {
   class: className,
 } = Astro.props;
 const found = isTodo(image) ? undefined : findImage(image);
+// A file named "...-2x" is a high-resolution version saved so it looks sharp on high-resolution
+// screens: its full width is offered too, as well as the usual sizes.
+const requested = found && !isTodo(image) && /-2x\.[a-z]+$/i.test(image.file) ? [...widths, found.width] : widths;
 const missingText = isTodo(image)
   ? image.todo
   : `Image needed: ${image.file}${image.note ? ` (${image.note})` : ''}`;
@@ -34,7 +37,7 @@ const missingText = isTodo(image)
       src={found}
       alt={alt}
       formats={['avif', 'webp']}
-      widths={widths.filter((w) => w <= found.width).concat(widths.every((w) => w > found.width) ? [found.width] : [])}
+      widths={[...new Set(requested.filter((w) => w <= found.width).concat(requested.every((w) => w > found.width) ? [found.width] : []))]}
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchpriority={eager ? 'high' : 'auto'}

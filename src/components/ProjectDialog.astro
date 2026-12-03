@@ -98,6 +98,9 @@ const firstNonText = impactBlocks.findIndex((block) => !isPlainText(block));
 const impactLead = firstNonText === -1 ? impactBlocks.length : firstNonText;
 // Words joined by slashes ("teacher/coach/enthusiast") may wrap after each slash.
 const quoteParts = project.pullQuote.quote.replace(/^["“]|["”]$/g, '').split('/');
+// A short quote (25 words or fewer) sits beside the impact text on desktops; a longer one would be a
+// tall, thin tower there, so it goes below the impact text instead, in a slightly smaller size.
+const quoteBeside = project.pullQuote.quote.split(/\s+/).length <= 25;
 
 const extras = project.extras.map((extra) => ({
   ...extra,
@@ -142,12 +145,12 @@ const extras = project.extras.map((extra) => ({
   <!-- Everything after the facts. On phones and tablets it adds nothing (display: contents); on desktops
        it's the main column beside the facts sidebar. -->
   <div class="sheet__main">
-  <Photo class:list={['sheet__lead', wideLead && 'sheet__lead--wide']} image={project.popupImage} alt={project.popupImageAlt} sizes="(min-width: 760px) 680px, 100vw" />
+  <Photo class:list={['sheet__lead', wideLead && 'sheet__lead--wide']} image={project.popupImage} alt={project.popupImageAlt} sizes="(min-width: 1280px) 808px, (min-width: 1024px) calc(100vw - 176px), (min-width: 760px) 680px, 100vw" />
 
   {
     project.story.map((part, partIndex) => (
       <section
-        class:list={['story', partIndex === impactIndex && 'story--impact']}
+        class:list={['story', partIndex === impactIndex && 'story--impact', partIndex === impactIndex && !quoteBeside && 'story--quote-below']}
         style={partIndex === impactIndex ? `--impact-rows: ${impactLead + 1}; --impact-span: ${impactLead + 2}` : undefined}
       >
         <h3 class="subheading">{part.heading}</h3>
@@ -218,7 +221,7 @@ const extras = project.extras.map((extra) => ({
         })}
         {
           partIndex === impactIndex && (
-            <figure class="pull-quote pull-quote--beside">
+            <figure class:list={['pull-quote', quoteBeside ? 'pull-quote--beside' : 'pull-quote--below']}>
               <blockquote>“{quoteParts.map((part, i) => (i ? [<>/<wbr /></>, part] : part))}”</blockquote>
               <figcaption>{project.pullQuote.credit}</figcaption>
             </figure>
@@ -619,7 +622,8 @@ const extras = project.extras.map((extra) => ({
     display: contents;
   }
 
-  .pull-quote--beside {
+  .pull-quote--beside,
+  .pull-quote--below {
     display: none;
   }
 
@@ -728,6 +732,34 @@ const extras = project.extras.map((extra) => ({
 
     .pull-quote--end {
       display: none;
+    }
+
+    /* A long quote: one column, the quote straight after the impact text (in the row after its
+       heading and opening paragraphs), at a readable line length and a slightly smaller size. */
+    .story--quote-below {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+
+    .story--quote-below > .story__beside {
+      grid-column: 1;
+    }
+
+    .pull-quote--below {
+      display: block;
+      grid-column: 1;
+      /* --impact-span is the row straight after the heading and opening paragraphs. */
+      grid-row: var(--impact-span, 3);
+      max-width: 27em;
+      margin: 16px 0 8px;
+      padding-left: 28px;
+      border-left: var(--line);
+      font-size: var(--size-carousel-quote);
+    }
+
+    .pull-quote--below blockquote {
+      font-size: var(--size-carousel-quote);
+      line-height: 1.22;
     }
 
     /* A short list in the story (the writing workshop's 3 questions): side by side, in white boxes. */
