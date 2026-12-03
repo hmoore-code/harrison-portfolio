@@ -205,17 +205,37 @@ import SharePeople from './SharePeople.astro';
       font-size: var(--size-section);
     }
 
-    /* Under the photo and introduction, 2 halves: on the left the strengths, in the same light list
-       style as on phones; on the right the closing line, its top level with "Skills-wise". */
+    /* Under the photo and introduction, on a periwinkle band like the testimonials: 2 halves, the
+       strengths on the left in the same light list style as on phones, the closing line on the right,
+       level with the middle of the list. Row 5 is the row after the headline and 3 paragraphs. */
     .hero__strengths {
       grid-column: 1;
-      margin-top: 34px;
+      grid-row: 5;
+      margin: 112px 0 72px;
     }
 
+    /* Centred against the 5 strengths themselves: the band's 40px top margin, plus the "Skills-wise"
+       line and the gap under it, so it sits level with the middle of the list. */
     .hero__closing {
       grid-column: 2;
-      align-self: start;
-      margin-top: 34px;
+      grid-row: 5;
+      align-self: center;
+      margin: calc(40px + 1.55 * var(--size-body) + 10px) 0 0;
+    }
+
+    /* The band: fills row 5 below a 40px margin, and reaches the window's edges either side (a wide
+       shadow in the same colour, trimmed top and bottom), while the text keeps to the page's width. */
+    .hero::before {
+      content: '';
+      grid-column: 1 / -1;
+      grid-row: 5;
+      align-self: stretch;
+      margin-top: 40px;
+      background: var(--periwinkle);
+      box-shadow: 0 0 0 100vmax var(--periwinkle);
+      clip-path: inset(0 -100vmax);
+      /* The trimming puts the band on its own layer; this keeps it behind the text. */
+      z-index: -1;
     }
   }
 </style>
